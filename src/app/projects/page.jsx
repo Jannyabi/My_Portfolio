@@ -2,6 +2,7 @@
 import Navbar from '../../components/navbar';
 import { useEffect, useRef, useState } from 'react';
 import Footer from '../../components/Footer';
+
 const IconWrapper = ({ children, className = "" }) => (
   <span className={className}>{children}</span>
 );
@@ -103,8 +104,8 @@ const ProjectsSection = () => {
         "Interactive Components"
       ],
       status: "Completed",
-      liveUrl: " http://localhost:3000",
-      githubUrl: "#"
+      liveUrl: "http://localhost:3000",
+      githubUrl: "https://github.com/Jannyabi/My_Portfolio.git"
     },
     {
       id: 2,
@@ -167,7 +168,7 @@ const ProjectsSection = () => {
       ],
       status: "Internship Project",
       liveUrl: "https://www.quoreit.com/",
-      githubUrl: "#"
+      githubUrl: "https://github.com/Jannyabi/My_Portfolio.git"
     }
   ];
 
@@ -188,9 +189,29 @@ const ProjectsSection = () => {
     activeFilter === 'all' || project.category === activeFilter
   );
 
+  // Function to handle project link clicks
+  const handleProjectClick = (url, projectTitle) => {
+    if (url === "#") {
+      // Show a message for projects without live URLs
+      alert(`${projectTitle} - Live demo coming soon!`);
+      return;
+    }
+    
+    // For localhost links, check if we're in development
+    if (url.includes('localhost') && typeof window !== 'undefined') {
+      const isDevelopment = window.location.hostname === 'localhost';
+      if (!isDevelopment) {
+        alert(`${projectTitle} - This project is only available in development mode.`);
+        return;
+      }
+    }
+    
+    // Open the URL in a new tab
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <>
-      {/* Only include the Navbar component - remove the custom header */}
       <Navbar />
       
       <section ref={sectionRef} className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50 py-20 relative overflow-hidden" style={{ paddingTop: '80px' }}>
@@ -337,17 +358,31 @@ const ProjectsSection = () => {
 
                       {/* Action Buttons with Enhanced Design */}
                       <div className="flex space-x-4">
-                        <button className="flex-1 group/btn relative overflow-hidden bg-gradient-to-r from-fuchsia-600 to-cyan-600 text-white py-4 px-6 rounded-2xl font-black text-lg shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-1">
+                        <button
+                          onClick={() => handleProjectClick(project.liveUrl, project.title)}
+                          className="flex-1 group/btn relative overflow-hidden bg-gradient-to-r from-fuchsia-600 to-cyan-600 text-white py-4 px-6 rounded-2xl font-black text-lg shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-1 text-center"
+                        >
                           <span className="relative z-10 flex items-center justify-center space-x-3">
                             <span>View Project</span>
                             <span className="transform group-hover/btn:translate-x-1 transition-transform duration-300">→</span>
                           </span>
                           <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-fuchsia-600 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"></div>
                         </button>
-                        
-                        <button className="p-4 bg-white/80 backdrop-blur-sm border-2 border-gray-200 text-gray-700 rounded-2xl hover:border-fuchsia-500 hover:text-fuchsia-600 hover:bg-white hover:scale-110 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
-                          <span>🔗</span>
-                        </button>
+
+                        <a
+                          href={project.githubUrl !== "#" ? project.githubUrl : "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => {
+                            if (project.githubUrl === "#") {
+                              e.preventDefault();
+                              alert(`${project.title} - GitHub repository coming soon!`);
+                            }
+                          }}
+                          className="p-4 bg-white/80 backdrop-blur-sm border-2 border-gray-200 text-gray-700 rounded-2xl hover:border-fuchsia-500 hover:text-fuchsia-600 hover:bg-white hover:scale-110 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl flex items-center justify-center"
+                        >
+                          <span className="text-lg">🔗</span>
+                        </a>
                       </div>
                     </div>
 
